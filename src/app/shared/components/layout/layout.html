@@ -1,12 +1,18 @@
-<div class="w-full h-20 bg-indigo-950 flex items-center justify-around border-b border-emerald-300 shadow-md">
+<div class="w-full h-20 bg-red-400 flex items-center justify-around shadow-md">
     <h1 class="text-xl text-white font-bold">Escala Jovens BSB Central</h1>
     <nav class="flex items-center mx-2">
         @for (rs of rotas; track rs.name) {
-            <button class="mx-1" pButton [severity]="activeComponent === rs.componente ? 'info' : 'secondary'" (click)="changeComponent(rs.componente)">{{rs.name}}</button>
+            <button class="mx-1"  pButton (click)="changeComponent(rs.componente)">{{rs.name}}</button>
         }
     </nav>
 </div>
 
 <div class="container mx-auto p-10 w-full">
-    <router-outlet></router-outlet>
+    @if (activeComponent === 'home') {
+        <app-home></app-home>
+    } @else if (activeComponent === 'dados') {
+        <app-dados></app-dados>
+    } @else {
+        <app-calendar></app-calendar>
+    }
 </div>

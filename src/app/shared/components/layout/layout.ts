@@ -2,10 +2,12 @@ import { Component, inject } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-
+import { AppHome } from '../app-home/app-home';
+import { AppDados } from '../app-dados/app-dados';
+import { AppCalendar } from '../app-calendar/app-calendar'
 @Component({
   selector: 'layout',
-  imports: [ButtonModule, CommonModule, RouterOutlet],
+  imports: [ButtonModule, CommonModule, RouterOutlet, AppHome, AppDados, AppCalendar],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })
